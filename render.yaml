@@ -1,0 +1,36 @@
+services:
+  - type: web
+    name: afems-aether-forge
+    runtime: python
+    plan: starter
+    region: singapore
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput
+    preDeployCommand: python manage.py migrate --run-syncdb && python manage.py seed_afems
+    startCommand: gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --timeout 120
+    healthCheckPath: /health/
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: false
+      - key: ALLOWED_HOSTS
+        value: .onrender.com
+      - key: CSRF_TRUSTED_ORIGINS
+        value: https://*.onrender.com
+      - key: SECURE_SSL_REDIRECT
+        value: true
+      - key: TIME_ZONE
+        value: Africa/Nairobi
+      - key: DATABASE_URL
+        fromDatabase:
+          name: afems-database
+          property: connectionString
+
+databases:
+  - name: afems-database
+    plan: basic-256mb
+    region: singapore
+    databaseName: afems
+    user: afems

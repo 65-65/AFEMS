@@ -1,0 +1,63 @@
+{% extends 'core/base.html' %}
+{% block title %}Management overview | AFEMS{% endblock %}
+{% block content %}
+<section class="dashboard-hero">
+  <div>
+    <p class="eyebrow">AETHER FORGE · MANAGEMENT OVERVIEW</p>
+    <h1>Good day, {{ request.user.first_name|default:request.user.username }}.</h1>
+    <p class="hero-subtitle">A consolidated view of your firm's operations, clients and financial activity.</p>
+  </div>
+  <a class="button button-gold" href="/admin/">Open management console <span aria-hidden="true">↗</span></a>
+</section>
+<div class="section-label"><span>FINANCIAL SNAPSHOT</span><span class="section-rule"></span></div>
+<section class="metrics financial-metrics">
+  <article class="metric-card metric-primary"><span>Paid invoice revenue</span><strong>KES {{ revenue|floatformat:2 }}</strong><small>Invoices marked paid</small><i class="metric-symbol">↗</i></article>
+  <article class="metric-card"><span>Outstanding invoices</span><strong>KES {{ receivables|floatformat:2 }}</strong><small>Unpaid and part-paid invoices</small></article>
+  <article class="metric-card"><span>Approved / paid expenses</span><strong>KES {{ expenses|floatformat:2 }}</strong><small>Recorded operating expenses</small></article>
+  <article class="metric-card"><span>Net cash indicator</span><strong>KES {{ net_cash_indicator|floatformat:2 }}</strong><small>Paid invoices less recorded expenses</small></article>
+</section>
+<div class="section-label"><span>BUSINESS AT A GLANCE</span><span class="section-rule"></span></div>
+<section class="metrics business-metrics">
+  <article class="metric-card compact"><span>Active clients</span><strong>{{ clients }}</strong></article>
+  <article class="metric-card compact"><span>Active employees</span><strong>{{ employees }}</strong></article>
+  <article class="metric-card compact"><span>Open leads</span><strong>{{ leads }}</strong></article>
+  <article class="metric-card compact"><span>Active engagements</span><strong>{{ engagements }}</strong></article>
+</section>
+<section class="content-grid">
+  <div class="panel">
+    <div class="panel-heading"><div><p class="eyebrow">ATTENTION REQUIRED</p><h2>Operational alerts</h2></div><a href="/admin/">Review records <span aria-hidden="true">→</span></a></div>
+    <ul class="alert-list">
+      <li><span class="alert-dot"></span><span><b>{{ tasks_due }}</b> overdue or due project tasks</span></li>
+      <li><span class="alert-dot"></span><span><b>{{ tax_due }}</b> tax obligations due or overdue</span></li>
+      <li><span class="alert-dot"></span><span><b>{{ audit_findings }}</b> open audit findings</span></li>
+      <li><span class="alert-dot"></span><span><b>{{ pending_payroll }}</b> payroll runs awaiting review or approval</span></li>
+    </ul>
+  </div>
+  <div class="panel">
+    <div class="panel-heading"><div><p class="eyebrow">WORKSPACE</p><h2>Quick access</h2></div></div>
+    <div class="quicklinks">
+      <a href="/admin/core/client/"><span class="quick-icon">CL</span>Clients & CRM <b>↗</b></a>
+      <a href="/admin/core/employee/"><span class="quick-icon">HR</span>Employees & HR <b>↗</b></a>
+      <a href="/admin/core/engagement/"><span class="quick-icon">PR</span>Projects & engagements <b>↗</b></a>
+      <a href="/admin/core/invoice/"><span class="quick-icon">FN</span>Invoices & revenue <b>↗</b></a>
+      <a href="/admin/core/expense/"><span class="quick-icon">EX</span>Expenses <b>↗</b></a>
+      <a href="/admin/core/payrollrun/"><span class="quick-icon">PY</span>Payroll <b>↗</b></a>
+      <a href="/admin/core/taxobligation/"><span class="quick-icon">TX</span>Tax calendar <b>↗</b></a>
+      <a href="/admin/core/auditfinding/"><span class="quick-icon">AU</span>Audit findings <b>↗</b></a>
+      <a href="/admin/core/documentrecord/"><span class="quick-icon">DC</span>Document centre <b>↗</b></a>
+      <a href="/admin/core/riskregister/"><span class="quick-icon">RK</span>Risk register <b>↗</b></a>
+    </div>
+  </div>
+</section>
+<section class="content-grid lower-grid">
+  <div class="panel">
+    <div class="panel-heading"><div><p class="eyebrow">NEW BUSINESS</p><h2>Recent website enquiries</h2></div><a href="/admin/core/publicenquiry/">View all →</a></div>
+    {% for e in recent_enquiries %}<div class="record-row"><div><b>{{ e.name }}</b><span>{{ e.service_line }} · {{ e.created_at|date:'d M Y, H:i' }}</span></div><small>{{ e.email }}</small></div>{% empty %}<p class="empty-state">No enquiries have been submitted yet.</p>{% endfor %}
+  </div>
+  <div class="panel">
+    <div class="panel-heading"><div><p class="eyebrow">ACCOUNTS</p><h2>Recent invoices</h2></div><a href="/admin/core/invoice/">View all →</a></div>
+    {% for i in recent_invoices %}<div class="record-row"><div><b>{{ i.invoice_no }} · {{ i.client.name }}</b><span>{{ i.currency }} {{ i.total|floatformat:2 }} · {{ i.get_status_display }}</span></div><small>Due: {{ i.due_date|default:'Not set' }}</small></div>{% empty %}<p class="empty-state">No invoices have been recorded yet.</p>{% endfor %}
+  </div>
+</section>
+<p class="system-note">Figures reflect information entered into AFEMS. This release provides operational records and management visibility; statutory payroll computations, bank feeds, tax filing and external integrations require separate validation and authorised provider access.</p>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends 'core/base.html' %}
+{% block title %}Staff sign in | AFEMS{% endblock %}
+{% block content %}
+<section class="auth-layout">
+  <div class="auth-brand-panel"><div class="auth-emblem">AF</div><p class="eyebrow">AETHER FORGE CONSULTING LTD.</p><h1>Clarity in every decision. Confidence in every operation.</h1><p>One workspace for the people, clients, projects and performance that move your business forward.</p><div class="gold-line"></div><small>INSIGHT · INTEGRITY · IMPACT · EXCELLENCE</small></div>
+  <div class="auth-card"><p class="eyebrow">SECURE WORKSPACE ACCESS</p><h2>Welcome back</h2><p class="muted">Sign in with your authorised Aether Forge account.</p>
+    {% if form.errors %}<div class="form-error">Your username or password was not recognised. Please try again.</div>{% endif %}
+    <form method="post">{% csrf_token %}<div class="field"><label for="id_username">Username</label>{{ form.username }}</div><div class="field"><label for="id_password">Password</label>{{ form.password }}</div><button class="button button-gold button-full" type="submit">Sign in securely <span>→</span></button></form>
+    <p class="auth-footnote">Access is restricted to authorised personnel. Contact your system administrator if you need assistance.</p>
+  </div>
+</section>
+{% endblock %}

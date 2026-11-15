@@ -1,0 +1,41 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101A2B">
+  <meta name="description" content="AFEMS — Aether Forge Enterprise Management Suite">
+  <title>{% block title %}AFEMS | Aether Forge Consulting Ltd.{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'core/style.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Aether Forge AFEMS home">
+      <span class="brand-mark">AF</span>
+      <span class="brand-copy"><strong>AETHER <em>FORGE</em></strong><small>ENTERPRISE MANAGEMENT SUITE</small></span>
+    </a>
+    <nav class="topnav" aria-label="Main navigation">
+      {% if request.user.is_authenticated %}
+        <a href="/">Overview</a>
+        <a href="/admin/">Management</a>
+        <a href="/enquiry/">Client enquiries</a>
+        <span class="user-chip">{{ request.user.get_full_name|default:request.user.username }}</span>
+        <form method="post" action="{% url 'logout' %}" class="logout">{% csrf_token %}<button type="submit">Sign out</button></form>
+      {% else %}
+        <a href="/enquiry/">Client enquiry</a>
+        <a class="nav-login" href="/accounts/login/">Staff sign in</a>
+      {% endif %}
+    </nav>
+  </header>
+  <main class="page-shell">
+    {% if messages %}<div class="messages">{% for message in messages %}<div class="notice">{{ message }}</div>{% endfor %}</div>{% endif %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer"><span class="footer-brand">AETHER FORGE <b>CONSULTING LTD.</b></span><span>Empowering Businesses, Driving Sustainable Growth</span><span>Nairobi, Kenya · Confidential business platform</span></footer>
+</body>
+</html>
